@@ -1,0 +1,18 @@
+{
+  "xapi_url": "https://<pool master>",
+  "xapi_user": "root",
+  "xapi_password_file": "/etc/vhlk-provider/xapi-password",
+
+  "target_sr_uuid": "<SR where controller disks should live>",
+  "scratch_sr_uuid": "<SR for the temporary download disk (can be the same)>",
+  "scratch_size_gib": 60,
+  "scratch_mount": "/mnt/vhlk-scratch",
+
+  "state_file": "/var/lib/vhlk-provider/state.json",
+  "notify_command": "",
+
+  "sources": [
+    { "name": "hlk-24h2", "url": "<VHLK download URL for HLK 24H2>" },
+    { "name": "hlk-21h2", "url": "<VHLK download URL for HLK 21H2>" }
+  ]
+}

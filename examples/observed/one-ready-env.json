@@ -1,0 +1,13 @@
+{
+  "_comment": "What HLKPipe would read from XCP-ng. In planner-only mode it is given as a file. Replace the key with the one `hlkpipe campaign show` prints to see a reuse plan.",
+  "environments": [
+    {
+      "id": "ws2025-0123456789",
+      "pool": "ws2025",
+      "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "profile": "devtest",
+      "state": "ready",
+      "lock": null
+    }
+  ]
+}

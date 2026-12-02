@@ -1,0 +1,7 @@
+# WHQL profile: what a release campaign may and may not do.
+schema: 1
+id: whql
+allow_extras: false
+require_release_signing: true
+manual_tests: wait          # manual tests must be done before the run completes
+allow_keep_for_debug: false

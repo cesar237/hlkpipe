@@ -1,0 +1,7 @@
+# Optional client extra (devtest only).
+schema: 1
+id: ndprotfix
+revision: 1
+description: ndprotfix test helper for Device.Network devtest runs
+install:
+  step: { id: install-ndprotfix, version: 1 }

@@ -1,0 +1,16 @@
+# Controller template: HLK 24H2 from VHLK + MDT post-install task sequence.
+schema: 1
+id: hlk-24h2
+revision: 1
+description: HLK 24H2 controller from VHLK, with OpenSSH and accounts added by MDT
+
+source:
+  vhlk_sha256: <sha256 recorded by vhlk-provider>
+  mdt_task_sequence: HLKCTL-POST
+
+xcpng:
+  template_name: hlk-24h2-v1
+
+hlk:
+  version: "24H2"
+  certifies: [windows-server-2025]

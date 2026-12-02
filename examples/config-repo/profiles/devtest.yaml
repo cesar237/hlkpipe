@@ -1,0 +1,7 @@
+# Devtest profile: extras and test-signed builds allowed.
+schema: 1
+id: devtest
+allow_extras: true
+require_release_signing: false
+manual_tests: skip
+allow_keep_for_debug: true

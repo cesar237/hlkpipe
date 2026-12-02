@@ -1,0 +1,33 @@
+# Client flavor: Windows Server 2025 Server Core, UEFI (v1 flavor).
+schema: 1
+id: ws2025-core-uefi
+revision: 1
+description: Windows Server 2025 Server Core, UEFI, generic HLK client from the autotest images
+
+base_image:
+  source: autotest
+  name: <autotest image name>
+  version: <autotest image version>
+  os: windows-server-2025
+  edition: core
+
+vm:
+  firmware: uefi
+  vcpus: 4
+  memory_gib: 8
+  disk_gib: 64
+  nics:
+    - name: HLK-Mgmt
+      network: management
+    - name: HLK-Test
+      network: test
+
+steps:
+  - { id: set-time, version: 1 }
+  - { id: execution-policy, version: 1 }
+  - { id: rename-nics, version: 1 }
+  - { id: hlk-prep, version: 1 }
+  - { id: hlk-client-install, version: 1 }
+  - { id: first-run-prompts, version: 1 }
+
+profiles: [whql, devtest]

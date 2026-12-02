@@ -1,0 +1,69 @@
+# Devtest campaign: one ws2025 Server Core pool (v1 scope).
+schema: 1
+
+campaign:
+  id: devtest-ws2025-example
+  description: Devtest of a WinPV dev build on Server 2025 Core
+  kind: devtest
+  profile: devtest
+  owner: <name>
+
+config_repo:
+  url: <git url of hlkpipe-config>
+  ref: <commit sha>
+
+infrastructure:
+  xcpng:
+    pool_master: <host or IP>
+    user: root
+    password: env:HLKPIPE_XAPI_PASSWORD
+    expected_version: "8.3"
+    sr: <SR name-label or uuid>
+  artifacts:
+    base: nfs://<server>/hlkpipe/artifacts
+  archive:
+    base: nfs://<server>/hlkpipe/runs
+  ssh:
+    user: <autotest login>
+    key: env:HLKPIPE_SSH_KEY
+
+drivers:
+  xentools:
+    version: <version>
+    source: nfs://<server>/hlkpipe/artifacts/xentools/<version>/xentools.msi
+    sha256: <sha256>
+    build:
+      repo: <driver repo url>
+      commit: <commit sha>
+      kind: dev
+    signing: testsign
+  install: per-driver          # driver.ps1 style
+  verifier: "off"
+
+pools:
+  - id: ws2025
+    controller: hlk-24h2@1
+    playlist: playlists/hlk-24h2/devtest-network.xml
+    filters: filters/hlk-24h2/latest.sql
+    targets:
+      - hwid: <hardware id of the device under test>
+    clients:
+      - flavor: ws2025-core-uefi@1
+        role: test
+      - flavor: ws2025-core-uefi@1
+        role: support
+
+extras:
+  - id: ndprotfix@1
+    pools: [ws2025]
+
+run:
+  parallel_pools: true
+  reuse_environments: true
+  timeouts:
+    env_build: 3h
+    stage_default: 30m
+    tests: 12h
+    stale_lock: 24h
+  manual_tests: skip
+  on_failure: export_then_reset
